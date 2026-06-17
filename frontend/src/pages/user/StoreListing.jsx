@@ -16,7 +16,16 @@ export default function StoreListing() {
     }
   };
 
-  useEffect(() => { fetchStores(); }, []);
+  // useEffect(() => { fetchStores(); }, []);
+
+  useEffect(() => {
+  const timer = setTimeout(() => {
+    fetchStores();
+  }, 500);
+
+  return () => clearTimeout(timer);
+}, [name, address]);
+
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -67,14 +76,31 @@ export default function StoreListing() {
               <td>{store.avgRating}</td>
               <td>{store.myRating ?? 'Not rated'}</td>
               <td>
-                <select
+
+                {/* <select
                   className="form-select form-select-sm"
                   defaultValue={store.myRating ?? ''}
                   onChange={(e) => e.target.value && submitRating(store.id, Number(e.target.value))}
                 >
                   <option value="" disabled>Rate 1-5</option>
                   {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
-                </select>
+                </select> */}
+
+              {[1, 2, 3, 4, 5].map((star) => (
+                <span
+                  key={star}
+                  style={{
+                  cursor: "pointer",
+                  fontSize: "24px",
+                  color: star <= (store.myRating || 0) ? "gold" : "lightgray"
+                  }}
+                  onClick={() => submitRating(store.id, star)}
+                  >
+                  ★
+                </span>
+              ))}
+
+
               </td>
             </tr>
           ))}
